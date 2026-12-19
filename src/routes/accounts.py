@@ -119,7 +119,11 @@ async def register_user(
 
         await db.commit()
 
-    except SQLAlchemyError as error:
+    except HTTPException:
+        await db.rollback()
+        raise
+
+    except Exception as error:
         await db.rollback()
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
