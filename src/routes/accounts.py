@@ -36,7 +36,7 @@ router = APIRouter()
 
 
 def is_expired(expires_at: datetime) -> bool:
-    """Convert the time from SQLite/PostgreSQL to UTC and check the expiration."""
+    """Convert the time from SQLite/PostgreSQL to UTC and check the expiration"""
     if expires_at.tzinfo is None:
         expires_at = expires_at.replace(tzinfo=timezone.utc)
     else:
@@ -49,7 +49,7 @@ async def commit_or_raise(
     db: AsyncSession,
     detail: str,
 ) -> None:
-    """Save changes or roll back the transaction in the event of a database error."""
+    """Save changes or roll back the transaction in the event of a database error"""
     try:
         await db.commit()
     except SQLAlchemyError as error:
